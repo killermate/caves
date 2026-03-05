@@ -1,0 +1,43 @@
+use macroquad::prelude::*;
+use rand::RandGenerator;
+
+#[macroquad::main("Basic Window")]
+async fn main() {
+    loop {
+        clear_background(BLACK);
+
+        next_frame().await
+    }
+}
+
+#[derive(Debug)]
+struct Health {
+    current: i32,
+    max: i32,
+}
+
+impl Health {
+    fn new(max: i32) -> Self {
+        Self { current: max, max }
+    }
+
+    fn damage(&mut self, amount: i32) {
+        self.current -= amount;
+
+        if self.current < 0 {
+            self.current = 0;
+        }
+    }
+
+    fn health(&mut self, amount: i32) {
+        self.current += amount;
+
+        if self.current < 0 {
+            self.current = 0;
+        }
+    }
+
+    fn is_dead(&self) -> bool{
+        if self.current == 0
+    }
+}
